@@ -22,8 +22,7 @@ på poengsummen.*
 
 ## Sjekkliste {.check}
 
-- [ ] Lag tre variabler `spiller`{.microbitvariables}, `mat`{.microbitvariables}
-og `liv`{.microbitvariables} med `Lag en variabel...`{.microbitvariables} i kategorien `Variabler`{.microbitvariables}.
+- [ ] Lag to variabler `spiller`{.microbitvariables} og `mat`{.microbitvariables} med `Lag en variabel...`{.microbitvariables} i kategorien `Variabler`{.microbitvariables}.
 
 Skjermen vår består av 5x5 ledlys. Disse kan vi skru av og på med litt kode. I denne oppgaven bruker vi klosser fra `Spill`{.microbitgame}-kategorien til å sette og endre hvor lysene skal være. Posisjonen til lysene blir gitt med en x- og en y-posisjon som i et rutenett. Verdien til x angir plassen til lyset bortover (horisontalt) og verdien til y angir plassen nedover (vertikalt), dette er vist på bildet under. Hjørnet øverst til venstre har verdiene __(0,0)__ mens hjørnet nederst til høyre har verdiene __(4,4)__.
 
@@ -48,16 +47,16 @@ spiller = game.createSprite(2, 4)
 Det er egentlig ikke så viktig hvor vi plasserer `mat`{.microbitvariables} ved starten siden den kommer til å flytte på seg i neste steg. Det som er viktig er at `mat`{.microbitvariables} finnes på spillebrettet ved start slik at det går an å bruke variabelen senere.
 ##
 
-- [ ] Sett variabelen `liv`{.microbitvariables} til 3. Klossen du skal bruke finner du i `Variabler`{.microbitvariables}.
+- [ ] Sett antall liv til 3. Du finner en kloss som gjør dette i `Spill`{.microbitgame}-kategorien.
 
-- [ ] Ved start skal også poengsum settes til 0. Du finner en kloss som gjør dette i `Spill`{.microbitgame}-kategorien.
+- [ ] Ved start skal også poengsum settes til 0. Denne er også i `Spill`{.microbitgame}-kategorien.
 
 - [ ] Dersom du har gjort alt rett så vil koden din se slik ut:
 
 ```microbit
 let spiller = game.createSprite(2, 4)
 let mat = game.createSprite(2, 2)
-let liv = 3
+game.setLife(3)
 game.setScore(0)
 ```
 
@@ -110,11 +109,9 @@ Vi vil at poengsummen skal øke med én hvis spilleren klarer å fange maten.
 
 Når `spiller`{.microbitvariables} ikke klarer å fange maten, skal vi miste et liv.
 
-- [ ] I `ellers`{.microbitlogic}-delen av `hvis-ellers`{.microbitlogic}-klossen, sett inn `endre liv med -1`{.microbitvariables} som du finner i `Variabler`{.microbitvariables}. *Husk å endre fra 1 til -1 i klossen*.
+- [ ] I `ellers`{.microbitlogic}-delen av `hvis-ellers`{.microbitlogic}-klossen, sett inn `fjern liv 0`{.microbitvariables} som du finner i `Spill`{.microbitvariables}. *Husk å endre fra 0 til 1 i klossen*.
 
-Videre må vi sjekke om variabelen `liv`{.microbitvariables} er lik null, for hvis den er det, er spillet over.
-
-- [ ] Sett koden nedenfor under `endre liv med -1`{.microbitvariables}-klossen. "Game over" er et uttrykk for at spillet er slutt.
+Spillet slutter automatisk når spilleren har 0 liv.
 
 - [ ] Sjekk at koden din fra steg 2 og 3 ser slik ut:
 
@@ -132,10 +129,7 @@ basic.forever(function () {
     if (spiller.isTouching(mat)) {
         game.addScore(1)
     } else {
-        liv += -1
-        if (liv == 0) {
-            game.gameOver()
-        }
+        game.removeLife(1)
     }
 })
 ```
